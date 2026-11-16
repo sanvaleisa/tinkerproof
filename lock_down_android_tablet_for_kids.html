@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://tinkerproof.com/lock_down_android_tablet_for_kids.html">
+<link rel="alternate" hreflang="en" href="https://tinkerproof.com/lock_down_android_tablet_for_kids.html">
+<link rel="alternate" hreflang="es" href="https://tinkerproof.com/es/bloquear_tablet_para_ninos.html">
+<link rel="alternate" hreflang="x-default" href="https://tinkerproof.com/lock_down_android_tablet_for_kids.html">
+<meta name="description" content="How to lock down an Android tablet for kids: own home screen, Settings that bounce, stores blocked, a PIN for the parent — no PC and no factory reset.">
+<title>How to lock down an Android tablet for kids</title>
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         max-width: 720px; margin: 0 auto; padding: 24px; line-height: 1.6; color: #222; }
+  h1 { font-size: 1.6em; margin-bottom: .2em; } h2 { font-size: 1.15em; margin-top: 1.8em; }
+  .bajada { color: #555; margin-top: 0; }
+  .resumen { background: #eef6ee; border-left: 4px solid #2e7d32; padding: 12px 16px; }
+  .tarjeta { border: 1px solid #ddd; border-radius: 8px; padding: 16px; margin: 12px 0; }
+  .tarjeta a { font-weight: 600; font-size: 1.05em; }
+  .tarjeta p { margin: .4em 0 0; color: #555; font-size: .95em; }
+  footer { margin-top: 2.5em; font-size: .9em; color: #666; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #121212; color: #ddd; }
+    .bajada, .tarjeta p { color: #aaa; }
+    .resumen { background: #1b2b1b; border-color: #66bb6a; }
+    .tarjeta { border-color: #333; }
+    footer { color: #999; }
+  }
+</style>
+</head>
+<body>
+<p style="text-align:right;font-size:.9em"><a href="es/bloquear_tablet_para_ninos.html">Español</a></p>
+<h1>How to lock down an Android tablet for kids</h1>
+
+<p class="resumen"><strong>The short answer:</strong> you want four things — your child does not
+get into Settings, cannot change the Wi-Fi or erase anything, cannot install apps, and only opens
+what you approved. It can be done without a computer and without erasing the tablet.
+<strong>TinkerProof</strong> is built around that: it is the child's home screen, Settings and the
+app stores bounce back to it, the notification shade is closed, the media volume has a cap, and
+only the apps you approve appear. It collects no data.</p>
+
+<h2>What Android offers on its own, and where it falls short</h2>
+<p>Android includes <strong>screen pinning</strong>: you can pin one app to the screen so the child
+stays in it. It helps for a video call or a single game, but it is not a parental mode. The exit
+gesture is the same on every device and easy to learn, the only lock is the device's own screen lock (if one is set), and once you
+leave the app the tablet is exactly as open as before.</p>
+<p>There are also <strong>restricted profiles and child accounts</strong>, which are closer to what
+a parent wants. Their weak point is the setup: they need an account, they differ from one brand to
+the next, and the home screen can still lead to the manufacturer's own panels, the notification
+shade and the app store. The <strong>kids mode that comes with the tablet</strong> is the other
+usual option; what it blocks and how it is exited changes with the brand, the model and the
+Android version, so it is worth testing on the exact tablet the child will use (see
+<a href="kids_mode_tablet.html">what to check in a kids mode</a>).</p>
+
+<h2>What to look for in a locked-down tablet</h2>
+<ul>
+  <li><strong>Its own home screen</strong>, with only the apps you approved. Not the normal
+      launcher with a few shortcuts removed.</li>
+  <li><strong>Settings that bounce.</strong> When the child opens the system Settings, the tablet
+      should return to the home screen instead of showing the menus.</li>
+  <li><strong>A closed notification shade.</strong> From there a child can reach switches, Wi-Fi
+      and shortcuts straight into Settings.</li>
+  <li><strong>App stores blocked</strong>, including the manufacturer's store and any browser
+      route to installing an app.</li>
+  <li><strong>A PIN for the parent.</strong> Changing the approved apps, the volume cap or the
+      protection must ask for it.</li>
+  <li><strong>No PC and no factory reset.</strong> A setup that needs a cable, a developer menu or
+      erasing the tablet is a setup most parents will never finish.</li>
+  <li><strong>A volume cap</strong>, so the child cannot take music, video or games to maximum.</li>
+  <li><strong>Nothing leaves the device.</strong> A parental tool should not need an account or an
+      internet connection to work.</li>
+</ul>
+
+<h2>How TinkerProof locks the tablet down</h2>
+<p>TinkerProof <strong>is the child's home screen</strong>: a simple grid with only the apps you
+approved, with no search box and no path to the launcher's own menus. When the child tries to open
+<strong>Settings</strong>, the app stores or the manufacturer's service centers, the tablet goes
+back to the grid. The <strong>notification shade</strong> is closed as soon as it appears, and
+with it the Quick Settings shortcuts. On top of that, the <strong>media volume has a cap</strong>:
+turning it down is free, turning it up stops at your maximum.</p>
+<p>Everything is configured from the parent's section with a <strong>PIN</strong>. No computer, no
+developer options and no factory reset are needed. TinkerProof <strong>collects no data</strong>:
+the PIN, the app list and the volume level stay in the tablet's own storage.</p>
+
+<h2>Honest limits</h2>
+<ul>
+  <li><strong>On Android 11 or earlier</strong>, closing the notification shade depends on the
+      device, and on some models it may not be possible.</li>
+  <li><strong>Huawei devices and Amazon Fire tablets are not supported.</strong></li>
+  <li><strong>On some tablets, manufacturer panels may remain visible</strong> (a side panel or a
+      taskbar). From there the child cannot reach an app that is not allowed, but the panels are
+      still in sight.</li>
+  <li><strong>Some brands close apps to save battery</strong>, and that turns the protection off.
+      The <a href="hardening_guide.html">hardening guide</a> explains, step by step and brand by
+      brand, how to prevent it.</li>
+</ul>
+
+<p><a href="https://play.google.com/store/apps/details?id=com.tinkerproof.app" style="display:inline-block;background:#2e7d32;color:#fff;padding:10px 18px;border-radius:6px;text-decoration:none;font-weight:600">Get it on Google Play</a></p>
+
+<p><a href="/">← TinkerProof</a></p>
+
+<footer>TinkerProof is a product of <strong>Sanvaleisa LLC</strong> · com.tinkerproof.app · Contact:
+<a href="mailto:contact@tinkerproof.com">contact@tinkerproof.com</a></footer>
+</body>
+</html>
