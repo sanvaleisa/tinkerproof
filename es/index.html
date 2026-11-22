@@ -7,74 +7,155 @@
 <link rel="alternate" hreflang="en" href="https://tinkerproof.com/">
 <link rel="alternate" hreflang="es" href="https://tinkerproof.com/es/">
 <link rel="alternate" hreflang="x-default" href="https://tinkerproof.com/">
-<title>TinkerProof — control parental para Android</title>
+<title>TinkerProof — La tablet de su hijo: sin Ajustes, con tope de volumen y solo sus apps</title>
+<meta name="description" content="Su hijo no entra a Ajustes, el volumen nunca pasa del tope que usted define y solo aparecen las apps que usted aprueba. No recopila datos.">
+<meta property="og:title" content="TinkerProof — La tablet de su hijo: sin Ajustes, con tope de volumen y solo sus apps">
+<meta property="og:description" content="Su hijo no entra a Ajustes, el volumen nunca pasa del tope que usted define y solo aparecen las apps que usted aprueba. No recopila datos.">
+<meta property="og:image" content="https://tinkerproof.com/img/portada_1600.webp">
+<meta property="og:url" content="https://tinkerproof.com/es/">
 <style>
-  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-         max-width: 720px; margin: 0 auto; padding: 24px; line-height: 1.6; color: #222; }
-  h1 { font-size: 1.6em; margin-bottom: .2em; } h2 { font-size: 1.15em; margin-top: 1.8em; }
-  .bajada { color: #555; margin-top: 0; }
-  .resumen { background: #eef6ee; border-left: 4px solid #2e7d32; padding: 12px 16px; }
-  .tarjeta { border: 1px solid #ddd; border-radius: 8px; padding: 16px; margin: 12px 0; }
-  .tarjeta a { font-weight: 600; font-size: 1.05em; }
-  .tarjeta p { margin: .4em 0 0; color: #555; font-size: .95em; }
-  footer { margin-top: 2.5em; font-size: .9em; color: #666; }
+  :root { --fondo:#f6faff; --texto:#1d2733; --suave:#56657a; --tarjeta:#ffffff; --borde:#dbe6f3;
+          --acento:#2f7de1; --acento-texto:#ffffff; --verde:#1f9d55; --cielo:#e8f2fd; }
   @media (prefers-color-scheme: dark) {
-    body { background: #121212; color: #ddd; }
-    .bajada, .tarjeta p { color: #aaa; }
-    .resumen { background: #1b2b1b; border-color: #66bb6a; }
-    .tarjeta { border-color: #333; }
-    footer { color: #999; }
+    :root { --fondo:#0f141b; --texto:#e4ebf3; --suave:#9fb0c4; --tarjeta:#17202b; --borde:#263445;
+            --acento:#5aa2f5; --acento-texto:#0f141b; --verde:#4cc985; --cielo:#16212e; }
   }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--fondo); color: var(--texto); line-height: 1.6; }
+  a { color: var(--acento); }
+  .ancho { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+  .idioma { text-align: right; font-size: .9em; padding-top: 12px; }
+  .heroe { position: relative; margin-top: 8px; border-radius: 20px; overflow: hidden; background: var(--cielo); }
+  .heroe img { display: block; width: 100%; height: auto; }
+  .heroe .texto { position: absolute; left: 0; top: 0; bottom: 0; width: 40%; padding: 4% 3%;
+                  display: flex; flex-direction: column; justify-content: center; }
+  .heroe h1 { margin: 0 0 .3em; font-size: clamp(1.4em, 3.4vw, 2.4em); line-height: 1.15; color: #17324f; }
+  .heroe p { margin: 0 0 1em; color: #2c4a6b; font-size: clamp(.95em, 1.6vw, 1.15em); }
+  .boton { display: inline-block; background: #111; color: #fff; text-decoration: none; font-weight: 600;
+           padding: .7em 1.2em; border-radius: 12px; font-size: 1em; }
+  .boton small { display: block; font-weight: 400; font-size: .7em; opacity: .85; }
+  .boton:hover { background: #333; }
+  .marca { font-weight: 700; letter-spacing: .02em; color: #17324f; margin-bottom: .4em; }
+  @media (max-width: 720px) {
+    .heroe .texto { position: static; width: auto; padding: 20px; }
+    .heroe h1, .heroe p, .marca { color: var(--texto); }
+  }
+  h2 { font-size: 1.4em; margin: 1.8em 0 .6em; text-align: center; }
+  .puntos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .punto { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 16px; padding: 18px; text-align: center; }
+  .punto img { width: 112px; height: 112px; border-radius: 22px; }
+  .punto h3 { margin: .5em 0 .3em; font-size: 1.1em; }
+  .punto p { margin: 0; color: var(--suave); font-size: .95em; }
+  .video { max-width: 360px; margin: 0 auto; aspect-ratio: 9 / 16; border-radius: 16px; overflow: hidden; background: #000; }
+  .video iframe { width: 100%; height: 100%; border: 0; }
+  .capturas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .capturas figure { margin: 0; text-align: center; }
+  .capturas img { width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--borde); }
+  .capturas figcaption { color: var(--suave); font-size: .9em; margin-top: .4em; }
+  @media (max-width: 720px) {
+    .puntos { grid-template-columns: 1fr; }
+    .capturas { grid-template-columns: 1fr; max-width: 320px; margin: 0 auto; }
+  }
+  .cierre { text-align: center; margin: 2.2em 0 1em; }
+  .privacidad { background: var(--tarjeta); border: 1px solid var(--borde); border-left: 4px solid var(--verde);
+                border-radius: 10px; padding: 12px 16px; max-width: 720px; margin: 1.5em auto 0; }
+  .paginas { max-width: 720px; margin: 0 auto; }
+  .tarjeta { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 10px; padding: 14px 16px; margin: 10px 0; }
+  .tarjeta a { font-weight: 600; }
+  .tarjeta p { margin: .3em 0 0; color: var(--suave); font-size: .95em; }
+  footer { max-width: 720px; margin: 2.5em auto 2em; font-size: .9em; color: var(--suave); }
 </style>
 </head>
 <body>
-<p style="text-align:right;font-size:.9em"><a href="../?en">English</a></p>
-<h1>TinkerProof</h1>
-<p class="bajada">Control parental para tablets y teléfonos Android.</p>
+<div class="ancho">
+<p class="idioma"><a href="../?en">English</a></p>
 
-<p class="resumen"><strong>Qué hace:</strong> convierte la tablet en la pantalla de inicio de su hijo.
-Muestra solo las apps que usted habilita, le cierra el paso a los Ajustes del sistema, le pone tope al
-volumen de música, video y juegos y protege la configuración con un PIN.
-<strong>No recopila ningún dato:</strong> todo queda en el equipo.</p>
+<section class="heroe">
+  <img src="../img/portada_1600.webp" srcset="../img/portada_800.webp 800w, ../img/portada_1600.webp 1600w"
+       sizes="(max-width: 1040px) 100vw, 1040px" width="1600" height="893" alt="Tink, el robot de TinkerProof, junto a un chico que usa la tablet en el sofá">
+  <div class="texto">
+    <div class="marca">TinkerProof</div>
+    <h1>La tablet de su hijo, como usted la deja.</h1>
+    <p>Su hijo no entra a Ajustes y el volumen nunca pasa del tope que usted define. Solo las apps que usted aprueba.</p>
+    <div><a class="boton" href="https://play.google.com/store/apps/details?id=com.tinkerproof.app"><small>DISPONIBLE EN</small>Google Play</a></div>
+  </div>
+</section>
 
-<h2>Páginas</h2>
-
-<div class="tarjeta">
-  <a href="tope_de_volumen_tablet_ninos.html">Cómo poner un tope de volumen en la tablet de su hijo</a>
-  <p>Android no trae un tope de volumen con PIN que se configure una vez. Lo que funciona es un
-     techo, no un candado: bajar es libre, subir se detiene en su máximo.</p>
+<h2>Qué cambia en la tablet</h2>
+<div class="puntos">
+  <div class="punto">
+    <img src="../img/icono_ajustes.webp" width="112" height="112" alt="" loading="lazy">
+    <h3>Su hijo no entra a Ajustes</h3>
+    <p>Si su hijo intenta abrir los Ajustes o una tienda, vuelve directo a su pantalla de inicio.</p>
+  </div>
+  <div class="punto">
+    <img src="../img/icono_volumen.webp" width="112" height="112" alt="" loading="lazy">
+    <h3>El volumen tiene tope</h3>
+    <p>Bajarlo es libre. Subirlo se frena en el máximo que usted eligió, para música, video y juegos.</p>
+  </div>
+  <div class="punto">
+    <img src="../img/icono_apps.webp" width="112" height="112" alt="" loading="lazy">
+    <h3>Solo las apps que usted aprueba</h3>
+    <p>La pantalla de inicio de su hijo muestra solo las apps que usted habilitó. Lo demás no aparece.</p>
+  </div>
 </div>
 
-<div class="tarjeta">
-  <a href="bloquear_tablet_para_ninos.html">Cómo bloquear una tablet Android para niños</a>
-  <p>Qué necesita una tablet bloqueada: pantalla de inicio propia con las apps aprobadas, Ajustes
-     que rebotan, tiendas cerradas y PIN para el padre — sin PC y sin restablecer de fábrica.</p>
+<p class="privacidad"><strong>No recopila ningún dato:</strong> todo queda en el equipo. La configuración se protege con su PIN.</p>
+
+<h2>Véalo en menos de 30 segundos</h2>
+<div class="video">
+  <iframe src="https://www.youtube-nocookie.com/embed/NLcEPZRo2_0" title="TinkerProof en menos de 30 segundos" loading="lazy"
+          allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 </div>
 
-<div class="tarjeta">
-  <a href="modo_ninos_tablet.html">Modo niños en la tablet: qué revisar antes de confiar en él</a>
-  <p>Los padres buscan cómo salir del modo niños; los chicos también. Una prueba de cinco minutos:
-     gestos de salida, recientes, cortina de notificaciones, reinicio y volumen.</p>
+<h2>Pantallas reales de la app</h2>
+<div class="capturas">
+  <figure>
+    <img src="../img/captura_01_es.webp" width="480" height="853" alt="La pantalla de inicio de su hijo: solo las apps aprobadas" loading="lazy">
+    <figcaption>La pantalla de inicio de su hijo: solo las apps aprobadas</figcaption>
+  </figure>
+  <figure>
+    <img src="../img/captura_02_es.webp" width="480" height="853" alt="Tope de volumen y límites de tiempo" loading="lazy">
+    <figcaption>Tope de volumen y límites de tiempo</figcaption>
+  </figure>
+  <figure>
+    <img src="../img/captura_03_es.webp" width="480" height="853" alt="Usted elige qué apps puede usar su hijo" loading="lazy">
+    <figcaption>Usted elige qué apps puede usar su hijo</figcaption>
+  </figure>
 </div>
 
-<div class="tarjeta">
-  <a href="politica_privacidad.html">Política de privacidad</a>
-  <p>Qué datos maneja TinkerProof (ninguno sale del equipo), cómo se guarda el PIN y qué pasa si
-     desinstala la app.</p>
+<p class="cierre"><a class="boton" href="https://play.google.com/store/apps/details?id=com.tinkerproof.app">Descárguela en Google Play</a></p>
+
+<h2>Ayuda y guías</h2>
+<div class="paginas">
+  <div class="tarjeta">
+    <a href="tope_de_volumen_tablet_ninos.html">Cómo poner un tope de volumen en la tablet de su hijo</a>
+    <p>Android no trae un tope de volumen con PIN que se configure una vez. Lo que funciona es un techo, no un candado: bajar es libre, subir se detiene en su máximo.</p>
+  </div>
+  <div class="tarjeta">
+    <a href="bloquear_tablet_para_ninos.html">Cómo bloquear una tablet Android para niños</a>
+    <p>Qué necesita una tablet bloqueada: pantalla de inicio propia con las apps aprobadas, Ajustes que rebotan, tiendas cerradas y PIN para el padre — sin PC y sin restablecer de fábrica.</p>
+  </div>
+  <div class="tarjeta">
+    <a href="modo_ninos_tablet.html">Modo niños en la tablet: qué revisar antes de confiar en él</a>
+    <p>Los padres buscan cómo salir del modo niños; los chicos también. Una prueba de cinco minutos: gestos de salida, recientes, cortina de notificaciones, reinicio y volumen.</p>
+  </div>
+  <div class="tarjeta">
+    <a href="guia_blindaje.html">Guía: que la protección no se caiga</a>
+    <p>Muchas marcas (Xiaomi, Oppo, Vivo, Motorola, Tecno…) cierran las apps por su cuenta para ahorrar batería, y eso apaga la protección. Aquí está el paso a paso, marca por marca, y la lista de equipos que no soportamos.</p>
+  </div>
+  <div class="tarjeta">
+    <a href="politica_privacidad.html">Política de privacidad</a>
+    <p>Qué datos maneja TinkerProof (ninguno sale del equipo), cómo se guarda el PIN y qué pasa si desinstala la app.</p>
+  </div>
 </div>
 
-<div class="tarjeta">
-  <a href="guia_blindaje.html">Guía: que la protección no se caiga</a>
-  <p>Muchas marcas (Xiaomi, Oppo, Vivo, Motorola, Tecno…) cierran las apps por su cuenta para ahorrar
-     batería, y eso apaga la protección. Aquí está el paso a paso, marca por marca, para evitarlo — y
-     la lista de equipos que no soportamos.</p>
+<footer>
+  <h3>¿Tiene un problema o algo no coincide con su equipo?</h3>
+  <p>Los menús de cada fabricante cambian con las actualizaciones. Escríbanos a <a href="mailto:contact@tinkerproof.com">contact@tinkerproof.com</a> y le respondemos.</p>
+  <p>TinkerProof es un producto de <strong>Sanvaleisa LLC</strong> · com.tinkerproof.app · Contacto: <a href="mailto:contact@tinkerproof.com">contact@tinkerproof.com</a></p>
+</footer>
 </div>
-
-<h2>¿Tiene un problema o algo no coincide con su equipo?</h2>
-<p>Los menús de cada fabricante cambian con las actualizaciones. Escríbanos a
-<a href="mailto:contact@tinkerproof.com">contact@tinkerproof.com</a> y le respondemos.</p>
-
-<footer>TinkerProof es un producto de <strong>Sanvaleisa LLC</strong> · com.tinkerproof.app · Contacto:
-<a href="mailto:contact@tinkerproof.com">contact@tinkerproof.com</a></footer>
 </body>
 </html>
