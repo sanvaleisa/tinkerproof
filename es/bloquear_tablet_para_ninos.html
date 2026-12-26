@@ -103,5 +103,18 @@ almacenamiento del propio equipo.</p>
 
 <footer>TinkerProof es un producto de <strong>Sanvaleisa LLC</strong> · com.tinkerproof.app · Contacto:
 <a href="mailto:contact@tinkerproof.com">contact@tinkerproof.com</a></footer>
+<script>
+  // Si la visita viene de un anuncio (?utm_campaign=...), los botones de Google Play llevan esa marca:
+  // la Play Console cuenta así las descargas de cada campaña. Sin cookies y sin guardar nada.
+  (function () {
+    var p = new URLSearchParams(location.search),
+        c = p.get('utm_campaign') || new URLSearchParams(p.get('referrer') || '').get('utm_campaign');
+    if (!c || !/^[\w-]{1,60}$/.test(c)) return;
+    var ref = 'utm_source=tinkerproof_web&utm_medium=cpc&utm_campaign=' + c;
+    document.querySelectorAll('a[href^="https://play.google.com/store/apps/details"]').forEach(function (a) {
+      a.href = 'https://play.google.com/store/apps/details?id=com.tinkerproof.app&hl=es&referrer=' + encodeURIComponent(ref);
+    });
+  })();
+</script>
 </body>
 </html>
