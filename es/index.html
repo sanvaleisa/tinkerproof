@@ -78,7 +78,7 @@
     <div class="marca">TinkerProof</div>
     <h1>La tablet de su hijo, como usted la deja.</h1>
     <p>Su hijo no entra a Ajustes y el volumen nunca pasa del tope que usted define. Solo las apps que usted aprueba.</p>
-    <div><a class="boton" href="https://play.google.com/store/apps/details?id=com.tinkerproof.app"><small>DISPONIBLE EN</small>Google Play</a></div>
+    <div><a class="boton" href="https://play.google.com/store/apps/details?id=com.tinkerproof.app&amp;hl=es&amp;referrer=utm_source%3Dtinkerproof_web%26utm_medium%3Dweb"><small>DISPONIBLE EN</small>Google Play</a></div>
   </div>
 </section>
 
@@ -125,7 +125,7 @@
   </figure>
 </div>
 
-<p class="cierre"><a class="boton" href="https://play.google.com/store/apps/details?id=com.tinkerproof.app">Descárguela en Google Play</a></p>
+<p class="cierre"><a class="boton" href="https://play.google.com/store/apps/details?id=com.tinkerproof.app&amp;hl=es&amp;referrer=utm_source%3Dtinkerproof_web%26utm_medium%3Dweb">Descárguela en Google Play</a></p>
 
 <h2>Ayuda y guías</h2>
 <div class="paginas">
@@ -158,15 +158,23 @@
 </footer>
 </div>
 <script>
-  // Si la visita viene de un anuncio (?utm_campaign=...), los botones de Google Play llevan esa marca:
-  // la Play Console cuenta así las descargas de cada campaña. Sin cookies y sin guardar nada.
+  // Dos sellos para la Play Console. Sin cookies y sin guardar nada.
+  //   utm_source=tinkerproof_web -> pasó por esta web: ya viene escrito en cada botón de Google Play.
+  //   utm_campaign=...           -> además vino de un anuncio: lo agrega este código.
+  // Los enlaces a otras páginas del sitio llevan el sello del anuncio, para que no se pierda al navegar.
+  // Este bloque es IGUAL en las 8 páginas con botón: si se cambia en una, se cambia en todas.
   (function () {
     var p = new URLSearchParams(location.search),
         c = p.get('utm_campaign') || new URLSearchParams(p.get('referrer') || '').get('utm_campaign');
+    if (!c && (p.has('gclid') || p.has('gbraid') || p.has('wbraid'))) c = 'anuncio_google';
     if (!c || !/^[\w-]{1,60}$/.test(c)) return;
-    var ref = 'utm_source=tinkerproof_web&utm_medium=cpc&utm_campaign=' + c;
-    document.querySelectorAll('a[href^="https://play.google.com/store/apps/details"]').forEach(function (a) {
-      a.href = 'https://play.google.com/store/apps/details?id=com.tinkerproof.app&hl=es&referrer=' + encodeURIComponent(ref);
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      if (a.hostname === 'play.google.com') {
+        a.href = a.href.replace(/&referrer=.*$/, '') + '&referrer=' +
+                 encodeURIComponent('utm_source=tinkerproof_web&utm_medium=cpc&utm_campaign=' + c);
+      } else if (a.host === location.host && a.getAttribute('href').charAt(0) !== '#') {
+        a.search = (a.search ? a.search + '&' : '?') + 'utm_campaign=' + c;
+      }
     });
   })();
 </script>
