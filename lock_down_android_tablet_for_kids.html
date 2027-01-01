@@ -95,21 +95,30 @@ the PIN, the app list and the volume level stay in the tablet's own storage.</p>
       brand, how to prevent it.</li>
 </ul>
 
-<p><a href="https://play.google.com/store/apps/details?id=com.tinkerproof.app" style="display:inline-block;background:#2e7d32;color:#fff;padding:10px 18px;border-radius:6px;text-decoration:none;font-weight:600">Get it on Google Play</a></p>
+<p><a href="https://play.google.com/store/apps/details?id=com.tinkerproof.app&amp;referrer=utm_source%3Dtinkerproof_web%26utm_medium%3Dweb" style="display:inline-block;background:#2e7d32;color:#fff;padding:10px 18px;border-radius:6px;text-decoration:none;font-weight:600">Get it on Google Play</a></p>
 
 <p><a href="/">← TinkerProof</a></p>
 
 <footer>TinkerProof is a product of <strong>Sanvaleisa LLC</strong> · com.tinkerproof.app · Contact:
 <a href="mailto:contact@tinkerproof.com">contact@tinkerproof.com</a></footer>
 <script>
-  // Si la visita viene de un anuncio (?utm_campaign=...), los botones de Google Play llevan esa marca:
-  // la Play Console cuenta así las descargas de cada campaña. Sin cookies y sin guardar nada.
+  // Dos sellos para la Play Console. Sin cookies y sin guardar nada.
+  //   utm_source=tinkerproof_web -> pasó por esta web: ya viene escrito en cada botón de Google Play.
+  //   utm_campaign=...           -> además vino de un anuncio: lo agrega este código.
+  // Los enlaces a otras páginas del sitio llevan el sello del anuncio, para que no se pierda al navegar.
+  // Este bloque es IGUAL en las 8 páginas con botón: si se cambia en una, se cambia en todas.
   (function () {
-    var p = new URLSearchParams(location.search), c = p.get('utm_campaign');
+    var p = new URLSearchParams(location.search),
+        c = p.get('utm_campaign') || new URLSearchParams(p.get('referrer') || '').get('utm_campaign');
+    if (!c && (p.has('gclid') || p.has('gbraid') || p.has('wbraid'))) c = 'anuncio_google';
     if (!c || !/^[\w-]{1,60}$/.test(c)) return;
-    var ref = 'utm_source=tinkerproof_web&utm_medium=cpc&utm_campaign=' + c;
-    document.querySelectorAll('a[href^="https://play.google.com/store/apps/details"]').forEach(function (a) {
-      a.href = 'https://play.google.com/store/apps/details?id=com.tinkerproof.app&referrer=' + encodeURIComponent(ref);
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      if (a.hostname === 'play.google.com') {
+        a.href = a.href.replace(/&referrer=.*$/, '') + '&referrer=' +
+                 encodeURIComponent('utm_source=tinkerproof_web&utm_medium=cpc&utm_campaign=' + c);
+      } else if (a.host === location.host && a.getAttribute('href').charAt(0) !== '#') {
+        a.search = (a.search ? a.search + '&' : '?') + 'utm_campaign=' + c;
+      }
     });
   })();
 </script>
